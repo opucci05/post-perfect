@@ -1,0 +1,508 @@
+/* ADD YOUR CUSTOM CSS TO THIS FILE BELOW */
+/* =================================
+   POST PERFECT - CUSTOM STYLES
+   ================================= */
+
+/* Main Website Styles */
+
+body {
+    background-color: #F8F6FA;
+    font-family: Arial, sans-serif;
+    color: #383344;
+    margin: 0;
+}
+
+/* Color Palette */
+
+:root {
+    --lavender: #8D78A8;
+    --light-lavender: #EEE8F5;
+    --pink: #E8C6D0;
+    --cream: #FAF7F2;
+    --dark: #383344;
+    --muted: #918A99;
+}
+
+/* Sidebar */
+
+.sidebar {
+    background-color: #F0EAF5;
+    min-height: 100vh;
+    border-right: 1px solid #E5DDEB;
+}
+
+.brand-logo {
+    width: 170px;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    margin-left: -20px;
+}
+
+.sidebar-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.sidebar hr {
+    border-color: #D8CCDF;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.nav-heading {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.sidebar .nav-link {
+    color: #665B70;
+    padding: 12px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #DDD1E9;
+    color: #59476F;
+    font-weight: bold;
+}
+
+/* Main Dashboard */
+
+.main-content {
+    padding: 45px !important;
+}
+
+.welcome-label {
+    color: var(--lavender);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.main-content h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.welcome-text {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Section Headings */
+
+.section-title {
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Statistics Cards */
+
+.stat-card {
+    background-color: white;
+    padding: 23px;
+    border: 1px solid #EEE8F1;
+    border-radius: 13px;
+    height: 100%;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(80, 60, 100, 0.08);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    color: var(--lavender);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.stat-card small {
+    color: #A29AA9;
+    font-size: 11px;
+}
+
+/* Upcoming Content Card */
+
+.content-card {
+    background-color: white;
+    border: 1px solid #EEE8F1;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.post-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.post-item h5 {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.post-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.content-card hr {
+    border-color: #F0ECF2;
+}
+
+/* Status Labels */
+
+.status-badge {
+    background-color: #F0EAF5;
+    color: #806C99;
+    font-size: 11px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* Create Button */
+
+.create-button {
+    background-color: var(--lavender);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+    border: none;
+    transition: 0.2s;
+}
+
+.create-button:hover {
+    background-color: #75618F;
+    color: white;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 767px) {
+
+    .sidebar {
+        min-height: auto;
+        padding: 20px !important;
+    }
+
+    .sidebar .nav-link {
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .main-content {
+        padding: 22px !important;
+    }
+
+    .main-content h1 {
+        font-size: 28px;
+    }
+
+    .post-item {
+        align-items: flex-start;
+    }
+
+}
+/* CONTENT CALENDAR */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calendar-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.calendar-nav {
+    background-color: #f1eaf6;
+    color: #8b72a3;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-day-name {
+    text-align: center;
+    font-weight: 700;
+    color: #8b72a3;
+    padding: 10px 0;
+}
+
+.calendar-date {
+    min-height: 85px;
+    border: 1px solid #eee8f2;
+    border-radius: 10px;
+    padding: 8px;
+    background-color: #fff;
+}
+
+.calendar-date.today {
+    border: 2px solid #a68bbd;
+}
+
+.calendar-date.empty {
+    background-color: #faf8fc;
+}
+
+.calendar-number {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #a68bbd;
+    border-radius: 50%;
+}
+
+@media (max-width: 576px) {
+    .ca
+    lendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-date {
+        min-height: 65px;
+        padding: 4px;
+    }
+
+    .calendar-day-name {
+        font-size: 12px;
+    }
+}
+/* CALENDAR POST INDICATORS */
+
+.calendar-post-indicator {
+    background-color: #eee5f5;
+    color: #806496;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px;
+    border-radius: 5px;
+    margin-top: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.calendar-date {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.calendar-date:hover {
+    background-color: #f8f3fb;
+}
+/* CONTENT IDEAS LIBRARY */
+
+.idea-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee8f2;
+}
+
+.idea-item:last-child {
+    border-bottom: none;
+}
+
+.idea-item h5 {
+    font-weight: 700;
+    color: #383440;
+    margin-bottom: 8px;
+}
+
+.idea-item p {
+    color: #85818a;
+    margin-bottom: 8px;
+}
+
+.idea-platform {
+    display: inline-block;
+    background-color: #eee5f5;
+    color: #806496;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.delete-idea {
+    background-color: #f7eeee;
+    color: #a45c65;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+.delete-idea:hover {
+    background-color: #efdede;
+}
+
+@media (max-width: 576px) {
+    .idea-item {
+        flex-direction: column;
+    }
+}
+/* CAPTION LIBRARY */
+
+.caption-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee8f2;
+}
+
+.caption-item:last-child {
+    border-bottom: none;
+}
+
+.caption-item h5 {
+    font-weight: 700;
+    color: #383440;
+    margin-bottom: 10px;
+}
+
+.caption-item p {
+    color: #777;
+    line-height: 1.6;
+    margin-top: 12px;
+    white-space: pre-wrap;
+}
+
+.caption-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.caption-tag {
+    background-color: #eee5f5;
+    color: #806496;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.caption-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.copy-caption {
+    background-color: #eee5f5;
+    color: #806496;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.delete-caption {
+    background-color: #f7eeee;
+    color: #a45c65;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.copy-caption:hover {
+    background-color: #e3d5ed;
+}
+
+.delete-caption:hover {
+    background-color: #efdede;
+}
+/* ANALYTICS SECTION */
+
+.analytics-row {
+    margin-bottom: 25px;
+}
+
+.analytics-row span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #51485a;
+    margin-bottom: 8px;
+}
+
+.analytics-progress {
+    width: 100%;
+    height: 12px;
+    background-color: #eee8f2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.analytics-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.scheduled-bar {
+    background-color: #a68bbd;
+}
+
+.draft-bar {
+    background-color: #d6b9d9;
+}

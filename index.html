@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Post Perfect is a social media content planning and organization platform.">
+<meta name="author" content="Olivia Pucci">
+<title>Post Perfect | Social Media Planner</title>
+
+   <!-- Bootstrap v5.3.8 -->
+   <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <!-- END LOADING BOOTSTRAP CSS -->
+    
+   <!-- Custom styles - add your own CSS to this stylesheet -->
+    <link href="style.css" rel="stylesheet">
+  </head>
+  <body>
+    
+<!-- Post Perfect Dashboard -->
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar Navigation -->
+        <nav class="col-md-3 col-lg-2 sidebar p-4">
+            <img src="logo.png" alt="Post Perfect Logo" class="brand-logo">
+            <p class="sidebar-subtitle">YOUR SOCIAL MEDIA PLANNER</p>
+
+            <hr>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+           <a href="#content-calendar" class="nav-link">Content Calendar</a>
+            <a href="#create" class="nav-link">Create a Post</a>
+            <a href="#ideas" class="nav-link">Content Ideas</a>
+            <a href="#captions" class="nav-link">Caption Library</a>
+            <a href="#analytics" class="nav-link">Analytics</a>
+        </nav>
+
+        <!-- Main Dashboard -->
+        <main class="col-md-9 col-lg-10 main-content p-4">
+
+            <!-- Welcome Section -->
+            <section id="dashboard">
+                <p class="welcome-label">YOUR CONTENT WORKSPACE</p>
+                <h1>Welcome back!</h1>
+                <p class="welcome-text">
+                    Let's get to content creating.
+            </section>
+
+            <!-- Statistics -->
+            <section class="mt-5">
+                <h2 class="section-title">Your Overview</h2>
+
+                <div class="row g-3 mt-2">
+
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <p>Planned Posts</p>
+                           <h3 id="plannedCount">12</h3>
+                            <small>Ready for your calendar</small>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <p>Published</p>
+                            <h3>8</h3>
+                            <small>Posts shared this month</small>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <p>Saved Ideas</p>
+                            <h3>15</h3>
+                            <small>Ideas waiting to happen</small>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <p>Drafts</p>
+                            <h3>4</h3>
+                            <small>Posts still in progress</small>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Upcoming Posts -->
+          <section class="mt-5" id="upcoming">
+                <h2 class="section-title">Upcoming Content</h2>
+
+               <div class="content-card mt-3" id="upcomingPosts">
+                    <div class="post-item">
+                        <div>
+                            <h5>Instagram</h5>
+                            <p>Spring collection announcement</p>
+                        </div>
+                        <span class="status-badge">Scheduled</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="post-item">
+                        <div>
+                            <h5>TikTok</h5>
+                            <p>Behind the scenes video</p>
+                        </div>
+                        <span class="status-badge">Draft</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="post-item">
+                        <div>
+                            <h5>Instagram</h5>
+                            <p>Weekend photo dump</p>
+                        </div>
+                        <span class="status-badge">Scheduled</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE CONTENT CALENDAR -->
+<section class="mt-5" id="content-calendar">
+
+    <h2 class="section-title">Content Calendar</h2>
+
+    <p class="welcome-text">
+        Keep track of what you're posting and when.
+    </p>
+
+    <div class="content-card mt-3">
+
+        <div class="calendar-header">
+            <button type="button" id="prevMonth" class="calendar-nav">
+                &#8592;
+            </button>
+
+            <h3 id="monthYear">December 2026</h3>
+
+            <button type="button" id="nextMonth" class="calendar-nav">
+                &#8594;
+            </button>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid">
+
+            <div class="calendar-day-name">Sun</div>
+            <div class="calendar-day-name">Mon</div>
+            <div class="calendar-day-name">Tue</div>
+            <div class="calendar-day-name">Wed</div>
+            <div class="calendar-day-name">Thu</div>
+            <div class="calendar-day-name">Fri</div>
+            <div class="calendar-day-name">Sat</div>
+
+        </div>
+
+        <div class="calendar-legend">
+            <span class="legend-dot"></span>
+            Planned content
+        </div>
+
+    </div>
+
+</section>
+<!-- END CONTENT CALENDAR -->
+<!-- CREATE A NEW POST SECTION -->
+<section class="mt-5" id="create">
+
+    <h2 class="section-title">Create a New Post</h2>
+
+    <p class="welcome-text">
+        Plan your next piece of content right here.
+    </p>
+
+    <div class="content-card mt-3">
+
+        <form id="new-post-form">
+
+            <!-- Post Title -->
+            <div class="mb-3">
+                <label for="postTitle" class="form-label">
+                    Post Title
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="postTitle"
+                    placeholder="Example: Spring Collection Announcement"
+                    required>
+            </div>
+
+            <!-- Platform -->
+            <div class="mb-3">
+                <label for="platform" class="form-label">
+                    Social Media Platform
+                </label>
+
+                <select class="form-select" id="platform" required>
+                    <option value="">Choose a platform</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Facebook">Facebook</option>
+                </select>
+            </div>
+
+            <!-- Caption -->
+            <div class="mb-3">
+                <label for="caption" class="form-label">
+                    Caption
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="caption"
+                    rows="4"
+                    placeholder="Write your caption here..."
+                    required></textarea>
+            </div>
+
+            <!-- Posting Date -->
+            <div class="mb-3">
+                <label for="postDate" class="form-label">
+                    Posting Date
+                </label>
+
+                <input
+                    type="date"
+                    class="form-control"
+                    id="postDate"
+                    required>
+            </div>
+
+            <!-- Post Status -->
+            <div class="mb-3">
+                <label for="postStatus" class="form-label">
+                    Post Status
+                </label>
+
+                <select class="form-select" id="postStatus">
+                    <option value="Draft">Save as Draft</option>
+                    <option value="Scheduled">Scheduled</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn create-button">
+                Save Post
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<!-- END CREATE A NEW POST SECTION -->
+<!-- CONTENT IDEAS LIBRARY -->
+<section class="mt-5" id="ideas">
+
+    <h2 class="section-title">Content Ideas</h2>
+
+    <p class="welcome-text">
+        Save your inspiration and turn your ideas into something great.
+    </p>
+
+    <div class="content-card mt-3">
+
+        <form id="ideaForm">
+
+            <div class="mb-3">
+                <label for="ideaTitle" class="form-label">
+                    Idea Title
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="ideaTitle"
+                    placeholder="Example: Behind the Scenes"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="ideaPlatform" class="form-label">
+                    Social Media Platform
+                </label>
+
+                <select class="form-select" id="ideaPlatform" required>
+                    <option value="">Choose a platform</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="All Platforms">All Platforms</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="ideaNotes" class="form-label">
+                    Notes and Inspiration
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="ideaNotes"
+                    rows="3"
+                    placeholder="Write down your ideas here..."></textarea>
+            </div>
+
+            <button type="submit" class="btn create-button">
+                + Save Idea
+            </button>
+
+        </form>
+
+    </div>
+
+    <h3 class="section-title mt-4">Your Saved Ideas</h3>
+
+    <div class="content-card mt-3" id="ideaList">
+        <p id="emptyIdeas">
+            You haven't saved any ideas yet. Start brainstorming!
+        </p>
+    </div>
+
+</section>
+<!-- END CONTENT IDEAS LIBRARY -->
+<!-- CAPTION LIBRARY -->
+<section class="mt-5" id="captions">
+
+    <h2 class="section-title">Caption Library</h2>
+
+    <p class="welcome-text">
+        Save your favorite captions and keep your content ready to share.
+    </p>
+
+    <div class="content-card mt-3">
+
+        <form id="captionForm">
+
+            <div class="mb-3">
+                <label for="captionTitle" class="form-label">
+                    Caption Title
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="captionTitle"
+                    placeholder="Example: Spring Collection Launch"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="captionPlatform" class="form-label">
+                    Social Media Platform
+                </label>
+
+                <select class="form-select" id="captionPlatform" required>
+                    <option value="">Choose a platform</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="All Platforms">All Platforms</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="captionCategory" class="form-label">
+                    Caption Category
+                </label>
+
+                <select class="form-select" id="captionCategory" required>
+                    <option value="">Choose a category</option>
+                    <option value="Promotional">Promotional</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Behind the Scenes">Behind the Scenes</option>
+                    <option value="Announcements">Announcements</option>
+                    <option value="Personal">Personal</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="captionText" class="form-label">
+                    Write Your Caption
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="captionText"
+                    rows="4"
+                    placeholder="Write your caption here..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="btn create-button">
+                + Save Caption
+            </button>
+
+        </form>
+
+    </div>
+
+    <h3 class="section-title mt-4">Your Saved Captions</h3>
+
+    <div class="content-card mt-3" id="captionList">
+        <p>You haven't saved any captions yet. Start writing!</p>
+    </div>
+
+</section>
+<!-- END CAPTION LIBRARY -->
+<!-- ANALYTICS SECTION -->
+<section class="mt-5" id="analytics">
+
+    <h2 class="section-title">Analytics</h2>
+
+    <p class="welcome-text">
+        Track your content planning progress and stay organized.
+    </p>
+
+    <!-- Analytics Statistics -->
+    <div class="row g-3 mt-3">
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <p>Total Planned Posts</p>
+                <h3 id="analyticsTotal">0</h3>
+                <small>Posts in your content calendar</small>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <p>Scheduled Posts</p>
+                <h3 id="analyticsScheduled">0</h3>
+                <small>Ready to be shared</small>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <p>Drafts</p>
+                <h3 id="analyticsDrafts">0</h3>
+                <small>Still in progress</small>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <p>Saved Captions</p>
+                <h3 id="analyticsCaptions">0</h3>
+                <small>Captions in your library</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Post Status Breakdown -->
+    <div class="content-card mt-4">
+
+        <h4 class="mb-4">Post Status Breakdown</h4>
+
+        <div class="analytics-row">
+            <div class="d-flex justify-content-between">
+                <span>Scheduled</span>
+                <span id="scheduledPercentage">0%</span>
+            </div>
+
+            <div class="analytics-progress">
+                <div class="analytics-bar scheduled-bar"
+                     id="scheduledBar"></div>
+            </div>
+        </div>
+
+        <div class="analytics-row">
+            <div class="d-flex justify-content-between">
+                <span>Drafts</span>
+                <span id="draftPercentage">0%</span>
+            </div>
+
+            <div class="analytics-progress">
+                <div class="analytics-bar draft-bar"
+                     id="draftBar"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="content-card mt-4">
+        <h4>Keep Growing!</h4>
+        <p class="welcome-text">
+            Consistent planning helps you stay organized,
+            create engaging content, and maintain your
+            social media presence.
+        </p>
+    </div>
+
+</section>
+<!-- END ANALYTICS SECTION -->
+        </main>
+    </div>
+</div>
+
+<!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- POST PERFECT JAVASCRIPT -->
+<script>
+  // SAVE POSTS PERMANENTLY
+let savedPosts = JSON.parse(
+    localStorage.getItem("postPerfectPosts")
+) || [];
+
+const postForm = document.getElementById("new-post-form");
+
+postForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Collect form information
+    const title = document.getElementById("postTitle").value;
+    const platform = document.getElementById("platform").value;
+    const caption = document.getElementById("caption").value;
+    const date = document.getElementById("postDate").value;
+    const status = document.getElementById("postStatus").value;
+
+    // Format date
+    const formattedDate = new Date(date + "T12:00:00")
+        .toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
+        });
+
+    // Create new post
+    const newPost = document.createElement("div");
+    newPost.classList.add("post-item");
+
+    const postDetails = document.createElement("div");
+
+    const postTitle = document.createElement("h5");
+    postTitle.textContent = title;
+
+    const platformName = document.createElement("p");
+    platformName.textContent = platform;
+
+    const postCaption = document.createElement("p");
+    postCaption.textContent = caption;
+
+    const postDate = document.createElement("small");
+    postDate.textContent = "Posting date: " + formattedDate;
+
+    // Add information to post
+    postDetails.appendChild(postTitle);
+    postDetails.appendChild(platformName);
+    postDetails.appendChild(postCaption);
+    postDetails.appendChild(postDate);
+
+    // Create status badge
+    const statusLabel = document.createElement("span");
+    statusLabel.classList.add("status-badge");
+    statusLabel.textContent = status;
+
+    newPost.appendChild(postDetails);
+    newPost.appendChild(statusLabel);
+
+   // Save post permanently
+const post = {
+    title: title,
+    platform: platform,
+    caption: caption,
+    date: date,
+    status: status
+};
+
+savedPosts.push(post);
+
+localStorage.setItem(
+    "postPerfectPosts",
+    JSON.stringify(savedPosts)
+);
+
+// Add post to Upcoming Content
+const upcomingPosts = document.getElementById("upcomingPosts");
+
+upcomingPosts.appendChild(document.createElement("hr"));
+upcomingPosts.appendChild(newPost);
+
+// Update the calendar
+renderCalendar();
+
+    // Clear form
+    postForm.reset();
+
+    // Confirmation
+    alert("Your post has been saved successfully!");
+
+});
+// CONTENT CALENDAR JAVASCRIPT
+
+let calendarDate = new Date(2026, 11, 1);
+
+function renderCalendar() {
+
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthYear = document.getElementById("monthYear");
+
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    // Display current month and year
+    monthYear.textContent = calendarDate.toLocaleDateString(
+        "en-US",
+        { month: "long", year: "numeric" }
+    );
+
+    // Keep weekday headings
+    calendarGrid.innerHTML = `
+        <div class="calendar-day-name">Sun</div>
+        <div class="calendar-day-name">Mon</div>
+        <div class="calendar-day-name">Tue</div>
+        <div class="calendar-day-name">Wed</div>
+        <div class="calendar-day-name">Thu</div>
+        <div class="calendar-day-name">Fri</div>
+        <div class="calendar-day-name">Sat</div>
+    `;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const today = new Date();
+
+    // Empty spaces before the first day
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement("div");
+        emptyDay.classList.add("calendar-date", "empty");
+        calendarGrid.appendChild(emptyDay);
+    }
+
+    // Generate calendar dates
+    for (let day = 1; day <= daysInMonth; day++) {
+
+        const dateCell = document.createElement("div");
+        dateCell.classList.add("calendar-date");
+
+        const number = document.createElement("span");
+        number.classList.add("calendar-number");
+        number.textContent = day;
+
+        dateCell.appendChild(number);
+        // Check whether posts are scheduled for this date
+const dateKey = year + "-" +
+    String(month + 1).padStart(2, "0") + "-" +
+    String(day).padStart(2, "0");
+
+const postsForDay = savedPosts.filter(function(post) {
+    return post.date === dateKey;
+});
+
+// Display a purple indicator if posts exist
+if (postsForDay.length > 0) {
+
+    const postIndicator = document.createElement("div");
+
+    postIndicator.classList.add("calendar-post-indicator");
+
+    postIndicator.textContent =
+        postsForDay.length + (postsForDay.length === 1 ? " post" : " posts");
+
+    dateCell.appendChild(postIndicator);
+}
+
+        // Highlight today's date
+        if (
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear()
+        ) {
+            dateCell.classList.add("today");
+        }
+
+        calendarGrid.appendChild(dateCell);
+    }
+}
+
+// Previous month
+document.getElementById("prevMonth").addEventListener("click", function() {
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    renderCalendar();
+});
+
+// Next month
+document.getElementById("nextMonth").addEventListener("click", function() {
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    renderCalendar();
+});
+
+// Display calendar
+renderCalendar();
+// CONTENT IDEAS LIBRARY JAVASCRIPT
+
+// Load previously saved ideas
+let savedIdeas = JSON.parse(
+    localStorage.getItem("postPerfectIdeas")
+) || [];
+
+// Display saved ideas
+function renderIdeas() {
+
+    const ideaList = document.getElementById("ideaList");
+
+    ideaList.innerHTML = "";
+
+    if (savedIdeas.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent =
+            "You haven't saved any ideas yet. Start brainstorming!";
+
+        ideaList.appendChild(emptyMessage);
+        return;
+    }
+
+    savedIdeas.forEach(function(idea, index) {
+
+        const ideaItem = document.createElement("div");
+        ideaItem.classList.add("idea-item");
+
+        const ideaDetails = document.createElement("div");
+
+        const title = document.createElement("h5");
+        title.textContent = idea.title;
+
+        const platform = document.createElement("span");
+        platform.classList.add("idea-platform");
+        platform.textContent = idea.platform;
+
+        const notes = document.createElement("p");
+        notes.textContent = idea.notes || "No additional notes.";
+
+        ideaDetails.appendChild(title);
+        ideaDetails.appendChild(platform);
+        ideaDetails.appendChild(notes);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-idea");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+
+            savedIdeas.splice(index, 1);
+
+            localStorage.setItem(
+                "postPerfectIdeas",
+                JSON.stringify(savedIdeas)
+            );
+
+            renderIdeas();
+
+        });
+
+        ideaItem.appendChild(ideaDetails);
+        ideaItem.appendChild(deleteButton);
+
+        ideaList.appendChild(ideaItem);
+
+    });
+}
+
+// Save a new idea
+document.getElementById("ideaForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const title = document.getElementById("ideaTitle").value;
+        const platform = document.getElementById("ideaPlatform").value;
+        const notes = document.getElementById("ideaNotes").value;
+
+        const newIdea = {
+            title: title,
+            platform: platform,
+            notes: notes
+        };
+
+        savedIdeas.push(newIdea);
+
+        localStorage.setItem(
+            "postPerfectIdeas",
+            JSON.stringify(savedIdeas)
+        );
+
+        this.reset();
+
+        renderIdeas();
+
+        alert("Your idea has been saved!");
+
+    }
+);
+
+// Display ideas when the website opens
+renderIdeas();
+// CAPTION LIBRARY JAVASCRIPT
+
+// Load saved captions
+let savedCaptions = JSON.parse(
+    localStorage.getItem("postPerfectCaptions")
+) || [];
+
+// Display saved captions
+function renderCaptions() {
+
+    const captionList = document.getElementById("captionList");
+
+    captionList.innerHTML = "";
+
+    if (savedCaptions.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent =
+            "You haven't saved any captions yet. Start writing!";
+
+        captionList.appendChild(emptyMessage);
+        return;
+    }
+
+    savedCaptions.forEach(function(caption, index) {
+
+        const captionItem = document.createElement("div");
+        captionItem.classList.add("caption-item");
+
+        const title = document.createElement("h5");
+        title.textContent = caption.title;
+
+        const tags = document.createElement("div");
+        tags.classList.add("caption-tags");
+
+        const platformTag = document.createElement("span");
+        platformTag.classList.add("caption-tag");
+        platformTag.textContent = caption.platform;
+
+        const categoryTag = document.createElement("span");
+        categoryTag.classList.add("caption-tag");
+        categoryTag.textContent = caption.category;
+
+        tags.appendChild(platformTag);
+        tags.appendChild(categoryTag);
+
+        const captionText = document.createElement("p");
+        captionText.textContent = caption.text;
+
+        // Copy button
+        const actions = document.createElement("div");
+        actions.classList.add("caption-actions");
+
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.classList.add("copy-caption");
+        copyButton.textContent = "Copy Caption";
+
+        copyButton.addEventListener("click", async function() {
+
+            try {
+                await navigator.clipboard.writeText(caption.text);
+                alert("Caption copied successfully!");
+            } catch (error) {
+                alert("Copying is unavailable in this browser.");
+            }
+
+        });
+
+        // Delete button
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-caption");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+
+            savedCaptions.splice(index, 1);
+
+            localStorage.setItem(
+                "postPerfectCaptions",
+                JSON.stringify(savedCaptions)
+            );
+
+            renderCaptions();
+
+        });
+
+        actions.appendChild(copyButton);
+        actions.appendChild(deleteButton);
+
+        captionItem.appendChild(title);
+        captionItem.appendChild(tags);
+        captionItem.appendChild(captionText);
+        captionItem.appendChild(actions);
+
+        captionList.appendChild(captionItem);
+
+    });
+}
+
+// Save a new caption
+document.getElementById("captionForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const title = document.getElementById("captionTitle").value;
+        const platform = document.getElementById("captionPlatform").value;
+        const category = document.getElementById("captionCategory").value;
+        const text = document.getElementById("captionText").value;
+
+        const newCaption = {
+            title: title,
+            platform: platform,
+            category: category,
+            text: text
+        };
+
+        savedCaptions.push(newCaption);
+
+        localStorage.setItem(
+            "postPerfectCaptions",
+            JSON.stringify(savedCaptions)
+        );
+
+        this.reset();
+
+        renderCaptions();
+
+        alert("Your caption has been saved!");
+
+    }
+);
+
+// Display saved captions when the website opens
+renderCaptions();
+
+</script>
+<!-- POST PERFECT ANALYTICS JAVASCRIPT -->
+<script>
+
+// Update Analytics Dashboard
+function updateAnalytics() {
+
+    const upcomingPosts = document.getElementById("upcomingPosts");
+
+    if (!upcomingPosts) return;
+
+    // Count all posts
+    const posts = upcomingPosts.querySelectorAll(".post-item");
+
+    let total = posts.length;
+    let scheduled = 0;
+    let drafts = 0;
+
+    // Count post statuses
+    posts.forEach(function(post) {
+
+        const status = post.querySelector(".status-badge");
+
+        if (status) {
+
+            const statusText = status.textContent.trim().toLowerCase();
+
+            if (statusText === "scheduled") {
+                scheduled++;
+            }
+
+            if (statusText === "draft") {
+                drafts++;
+            }
+
+        }
+
+    });
+
+    // Count saved captions
+    const captions = JSON.parse(
+        localStorage.getItem("postPerfectCaptions")
+    ) || [];
+
+    // Update statistics
+    document.getElementById("analyticsTotal").textContent = total;
+
+    document.getElementById("analyticsScheduled").textContent =
+        scheduled;
+
+    document.getElementById("analyticsDrafts").textContent =
+        drafts;
+
+    document.getElementById("analyticsCaptions").textContent =
+        captions.length;
+
+    // Calculate percentages
+    const scheduledPercent = total > 0
+        ? Math.round((scheduled / total) * 100)
+        : 0;
+
+    const draftPercent = total > 0
+        ? Math.round((drafts / total) * 100)
+        : 0;
+
+    // Update percentage labels
+    document.getElementById("scheduledPercentage").textContent =
+        scheduledPercent + "%";
+
+    document.getElementById("draftPercentage").textContent =
+        draftPercent + "%";
+
+    // Update progress bars
+    document.getElementById("scheduledBar").style.width =
+        scheduledPercent + "%";
+
+    document.getElementById("draftBar").style.width =
+        draftPercent + "%";
+
+}
+
+// Update when the page loads
+updateAnalytics();
+
+// Watch for new posts being added or removed
+const analyticsPostList = document.getElementById("upcomingPosts");
+
+if (analyticsPostList) {
+
+    const analyticsObserver = new MutationObserver(function() {
+        updateAnalytics();
+    });
+
+    analyticsObserver.observe(analyticsPostList, {
+        childList: true,
+        subtree: true
+    });
+
+}
+
+// Update when captions are saved or deleted
+const analyticsCaptionForm = document.getElementById("captionForm");
+
+if (analyticsCaptionForm) {
+
+    analyticsCaptionForm.addEventListener("submit", function() {
+
+        setTimeout(updateAnalytics, 0);
+
+    });
+
+}
+
+// Update if the dashboard data changes in another tab
+window.addEventListener("storage", updateAnalytics);
+
+</script>
+
+</body>
+</html>
+
